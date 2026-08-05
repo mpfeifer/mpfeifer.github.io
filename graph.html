@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="blogmore v2.43.0">
+<link rel="canonical" href="./graph.html">    <title>Graph - Syntax Check</title>
+    <link rel="stylesheet" href="/static/style.css?v=1785926628">
+    <link rel="stylesheet" href="/static/code.css?v=1785926628">
+    <link rel="alternate" type="application/rss+xml" title="Syntax Check - RSS Feed" href="./feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="Syntax Check - Atom Feed" href="./feeds/all.atom.xml">
+    <meta name="author" content="Matthias">
+<meta property="og:title" content="Graph - Syntax Check">
+<meta property="og:type" content="website">
+<meta property="og:url" content="./graph.html">
+<meta property="og:site_name" content="Syntax Check">
+<meta name="keywords" content="blog, ai, python, GNU, Emacs, technology, french language">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Graph - Syntax Check">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "./"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Graph - Syntax Check",
+    "item": "./graph.html"
+  }]
+}
+</script>
+
+    <script src="/static/theme.js?v=1785926628"></script>
+    <script src="/static/codeblocks.js?v=1785926628" defer></script>
+<link rel="stylesheet" href="/static/graph.css?v=1785926628">
+</head>
+<body>
+    <div class="site-container">
+        <aside class="sidebar">
+            <div class="sidebar-mobile-bar">
+                <span class="sidebar-mobile-spacer"></span>
+                <span class="sidebar-mobile-title"><a href="/">Syntax Check</a></span>
+                <button class="burger-menu" type="button" aria-label="Toggle navigation" aria-expanded="false"></button>
+            </div>
+            <div class="sidebar-content h-card">
+                <div class="sidebar-header">
+
+                    <div class="sidebar-title">
+                        <div class="site-title p-name"><a class="u-url" href="/">Syntax Check</a></div>
+                        <p class="sidebar-subtitle p-note">Musings about Software and Life (in that order)</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-pages">
+                    <ul class="sidebar-links">
+                        <li><a href="/about.html">About Syntax Check</a></li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header>
+                <nav>
+                    <ul>
+                        <li><a href="/categories.html">Categories</a></li>
+                        <li><a href="/tags.html">Tags</a></li>
+                        <li><a href="/series.html">Series</a></li>
+                        <li><a href="/archive.html">Archive</a></li>
+                        <li><a href="/calendar.html">Calendar</a></li>
+                        <li><a href="/graph.html">Graph</a></li>
+                        <li><a href="/feed.xml" title="Subscribe via RSS feed">RSS</a></li>
+                        <li><a href="/feeds/all.atom.xml" title="Subscribe via Atom feed">Atom</a></li>
+                        <li>
+                            <button class="theme-toggle" type="button" aria-label="Toggle theme">
+                                <span class="icon light-icon">☀️</span>
+                                <span class="icon dark-icon">🌙</span>
+                                <span class="theme-label">Theme</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+
+            <main>
+<div class="graph-page">
+    <h1>Graph</h1>
+
+    <div class="graph-toolbar">
+        <div class="graph-legend" id="graph-legend" role="group" aria-label="Graph legend">
+            <span class="graph-legend-item">
+                <span class="graph-legend-shape graph-legend-shape--post" aria-hidden="true"></span>
+                Posts
+            </span>
+            <span class="graph-legend-item" id="graph-legend-tags">
+                <span class="graph-legend-shape graph-legend-shape--tag" aria-hidden="true"></span>
+                Tags
+            </span>
+            <span class="graph-legend-item" id="graph-legend-categories">
+                <span class="graph-legend-shape graph-legend-shape--category" aria-hidden="true"></span>
+                Categories
+            </span>
+        </div>
+
+        <div class="graph-controls">
+
+            <button class="graph-fullscreen-btn" id="graph-fullscreen-btn" type="button"
+                    aria-label="Toggle full-page graph view" aria-pressed="false">
+                <span class="graph-fullscreen-enter">&#x26F6; Full screen</span>
+                <span class="graph-fullscreen-exit">&#x2715; Exit full screen</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="graph-container" id="graph-container"
+         role="img" aria-label="Interactive post relationship graph. Click a node to highlight its connections; click the same node again to navigate to it.">
+    </div>
+
+    <p class="graph-hint">Click a node to highlight connections &mdash; click it again to navigate.
+        Drag a node to pin it in place.</p>
+</div>
+
+<script>
+    window.GRAPH_DATA = {"nodes": [{"id": "/2025/08/03/first-post.html", "label": "First Post", "type": "post", "url": "/2025/08/03/first-post.html", "date": "2025-08-03", "description": "This is really only to have a post", "cover": null}, {"id": "tag:blogmore", "label": "blogmore", "type": "tag", "url": "/tag/blogmore/", "post_count": 1}, {"id": "category:meta", "label": "Meta", "type": "category", "url": "/category/meta/", "post_count": 1}], "links": [{"source": "/2025/08/03/first-post.html", "target": "tag:blogmore"}, {"source": "/2025/08/03/first-post.html", "target": "category:meta"}]};
+    window.FORCE_GRAPH_CDN = "https://unpkg.com/force-graph";
+</script>
+<script src="/static/graph.js?v=1785926628"></script>
+            </main>
+
+            <footer>
+                <p>Generated with <a href="https://blogmore.davep.dev/" target="_blank" rel="noopener noreferrer">BlogMore</a> v2.43.0</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

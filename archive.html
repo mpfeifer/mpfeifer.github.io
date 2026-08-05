@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="blogmore v2.43.0">
+<link rel="canonical" href="./archive.html">    <title>Archive - Syntax Check</title>
+    <link rel="stylesheet" href="/static/style.css?v=1785926628">
+    <link rel="stylesheet" href="/static/code.css?v=1785926628">
+    <link rel="alternate" type="application/rss+xml" title="Syntax Check - RSS Feed" href="./feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="Syntax Check - Atom Feed" href="./feeds/all.atom.xml">
+    <meta name="author" content="Matthias">
+<meta property="og:title" content="Syntax Check">
+<meta property="og:type" content="website">
+<meta property="og:url" content="./archive.html">
+<meta property="og:site_name" content="Syntax Check">
+<meta name="keywords" content="blog, ai, python, GNU, Emacs, technology, french language">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Syntax Check">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "./"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Syntax Check",
+    "item": "./archive.html"
+  }]
+}
+</script>
+
+    <script src="/static/theme.js?v=1785926628"></script>
+    <script src="/static/codeblocks.js?v=1785926628" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll('.math-inline').forEach(el => {
+                let text = el.textContent.trim();
+                if (text.startsWith('$') && text.endsWith('$')) {
+                    text = text.substring(1, text.length - 1);
+                }
+                katex.render(text, el, { throwOnError: false, displayMode: false });
+            });
+            document.querySelectorAll('.math-block').forEach(el => {
+                let text = el.textContent.trim();
+                if (text.startsWith('$$') && text.endsWith('$$')) {
+                    text = text.substring(2, text.length - 2);
+                }
+                katex.render(text, el, { throwOnError: false, displayMode: true });
+            });
+        });
+    </script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+        // Helper to check if dark mode is active
+        function isDarkTheme() {
+            return document.documentElement.getAttribute('data-theme') === 'dark' ||
+                (!document.documentElement.getAttribute('data-theme') &&
+                 window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        }
+
+        // Save original diagram code before Mermaid replaces it
+        const elements = document.querySelectorAll('.mermaid');
+        elements.forEach(el => {
+            el.setAttribute('data-original-code', el.textContent);
+        });
+
+        // Initialize with active theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: isDarkTheme() ? 'dark' : 'default',
+            securityLevel: 'loose'
+        });
+
+        mermaid.run();
+
+        // Listen for real-time theme changes and dynamically re-render diagrams
+        const themeObserver = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'data-theme') {
+                    const currentDark = isDarkTheme();
+                    mermaid.initialize({
+                        startOnLoad: false,
+                        theme: currentDark ? 'dark' : 'default',
+                        securityLevel: 'loose'
+                    });
+
+                    const elList = document.querySelectorAll('.mermaid');
+                    let needsReRun = false;
+                    elList.forEach(el => {
+                        const original = el.getAttribute('data-original-code');
+                        if (original) {
+                            el.removeAttribute('data-processed');
+                            el.removeAttribute('id');
+                            el.textContent = original;
+                            needsReRun = true;
+                        }
+                    });
+
+                    if (needsReRun) {
+                        mermaid.run();
+                    }
+                }
+            });
+        });
+
+        themeObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+        });
+    </script>
+<link rel="stylesheet" href="/static/archive.css?v=1785926628">
+</head>
+<body>
+    <div class="site-container">
+        <aside class="sidebar">
+            <div class="sidebar-mobile-bar">
+                <span class="sidebar-mobile-spacer"></span>
+                <span class="sidebar-mobile-title"><a href="/">Syntax Check</a></span>
+                <button class="burger-menu" type="button" aria-label="Toggle navigation" aria-expanded="false"></button>
+            </div>
+            <div class="sidebar-content h-card">
+                <div class="sidebar-header">
+
+                    <div class="sidebar-title">
+                        <div class="site-title p-name"><a class="u-url" href="/">Syntax Check</a></div>
+                        <p class="sidebar-subtitle p-note">Musings about Software and Life (in that order)</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-pages">
+                    <ul class="sidebar-links">
+                        <li><a href="/about.html">About Syntax Check</a></li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header>
+                <nav>
+                    <ul>
+                        <li><a href="/categories.html">Categories</a></li>
+                        <li><a href="/tags.html">Tags</a></li>
+                        <li><a href="/series.html">Series</a></li>
+                        <li><a href="/archive.html">Archive</a></li>
+                        <li><a href="/calendar.html">Calendar</a></li>
+                        <li><a href="/graph.html">Graph</a></li>
+                        <li><a href="/feed.xml" title="Subscribe via RSS feed">RSS</a></li>
+                        <li><a href="/feeds/all.atom.xml" title="Subscribe via Atom feed">Atom</a></li>
+                        <li>
+                            <button class="theme-toggle" type="button" aria-label="Toggle theme">
+                                <span class="icon light-icon">☀️</span>
+                                <span class="icon dark-icon">🌙</span>
+                                <span class="theme-label">Theme</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+
+            <main>
+
+
+
+
+<div class="archive-with-toc">
+    <div class="archive">
+        <h1>Archive <span class="archive-post-count">(1 post)</span></h1>
+        
+
+        <section class="archive-year" id="archive-2025">
+            <h2><a href="/2025/index.html" aria-label="Archive for 2025">2025</a> <span class="archive-post-count">(1 post)</span></h2>
+
+            <section class="archive-month" id="archive-2025-08">
+                <h3><a href="/2025/08/index.html" aria-label="Archive for August 2025">August</a> <span class="archive-post-count">(1 post)</span></h3>
+
+                <ul class="archive-post-list">
+                    <li>
+                        <a href="/2025/08/03/first-post.html" class="post-title">First Post</a>
+                        <span class="archive-metadata">
+                            <a href="/category/meta/index.html" class="category-link" aria-label="Category: Meta">Meta</a>
+                        </span>
+                        <span class="archive-metadata">
+                            <a href="/tag/blogmore/index.html" class="tag" aria-label="Tag: blogmore">blogmore</a>
+                        </span>
+                    </li>
+                </ul>
+            </section>
+        </section>
+
+        
+    </div>
+
+    <nav class="archive-toc" aria-label="Archive table of contents">
+        <ul class="archive-toc-years">
+            <li class="archive-toc-year">
+                <a href="#archive-2025">2025 <span class="archive-toc-count">(1)</span></a>
+                <ul class="archive-toc-months">
+                    <li><a href="#archive-2025-08">August <span class="archive-toc-count">(1)</span></a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+</div>
+            </main>
+
+            <footer>
+                <p>Generated with <a href="https://blogmore.davep.dev/" target="_blank" rel="noopener noreferrer">BlogMore</a> v2.43.0</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

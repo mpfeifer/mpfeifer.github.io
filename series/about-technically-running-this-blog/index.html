@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="blogmore v2.43.0">
+<link rel="canonical" href="./series/about-technically-running-this-blog/index.html">    <title>Series: About technically running this blog - Syntax Check</title>
+    <link rel="stylesheet" href="/static/style.css?v=1785926628">
+    <link rel="stylesheet" href="/static/code.css?v=1785926628">
+    <link rel="alternate" type="application/rss+xml" title="Syntax Check - RSS Feed" href="./feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="Syntax Check - Atom Feed" href="./feeds/all.atom.xml">
+    <meta name="author" content="Matthias">
+<meta property="og:title" content="Series: About technically running this blog - Syntax Check">
+<meta property="og:type" content="website">
+<meta property="og:url" content="./series/about-technically-running-this-blog/index.html">
+<meta property="og:site_name" content="Syntax Check">
+<meta name="keywords" content="blog, ai, python, GNU, Emacs, technology, french language">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Series: About technically running this blog - Syntax Check">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "./"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Series: About technically running this blog - Syntax Check",
+    "item": "./series/about-technically-running-this-blog/index.html"
+  }]
+}
+</script>
+
+    <script src="/static/theme.js?v=1785926628"></script>
+    <script src="/static/codeblocks.js?v=1785926628" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll('.math-inline').forEach(el => {
+                let text = el.textContent.trim();
+                if (text.startsWith('$') && text.endsWith('$')) {
+                    text = text.substring(1, text.length - 1);
+                }
+                katex.render(text, el, { throwOnError: false, displayMode: false });
+            });
+            document.querySelectorAll('.math-block').forEach(el => {
+                let text = el.textContent.trim();
+                if (text.startsWith('$$') && text.endsWith('$$')) {
+                    text = text.substring(2, text.length - 2);
+                }
+                katex.render(text, el, { throwOnError: false, displayMode: true });
+            });
+        });
+    </script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+        // Helper to check if dark mode is active
+        function isDarkTheme() {
+            return document.documentElement.getAttribute('data-theme') === 'dark' ||
+                (!document.documentElement.getAttribute('data-theme') &&
+                 window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        }
+
+        // Save original diagram code before Mermaid replaces it
+        const elements = document.querySelectorAll('.mermaid');
+        elements.forEach(el => {
+            el.setAttribute('data-original-code', el.textContent);
+        });
+
+        // Initialize with active theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: isDarkTheme() ? 'dark' : 'default',
+            securityLevel: 'loose'
+        });
+
+        mermaid.run();
+
+        // Listen for real-time theme changes and dynamically re-render diagrams
+        const themeObserver = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'data-theme') {
+                    const currentDark = isDarkTheme();
+                    mermaid.initialize({
+                        startOnLoad: false,
+                        theme: currentDark ? 'dark' : 'default',
+                        securityLevel: 'loose'
+                    });
+
+                    const elList = document.querySelectorAll('.mermaid');
+                    let needsReRun = false;
+                    elList.forEach(el => {
+                        const original = el.getAttribute('data-original-code');
+                        if (original) {
+                            el.removeAttribute('data-processed');
+                            el.removeAttribute('id');
+                            el.textContent = original;
+                            needsReRun = true;
+                        }
+                    });
+
+                    if (needsReRun) {
+                        mermaid.run();
+                    }
+                }
+            });
+        });
+
+        themeObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+        });
+    </script>
+<link rel="stylesheet" href="/static/series.css?v=1785926628">
+</head>
+<body>
+    <div class="site-container">
+        <aside class="sidebar">
+            <div class="sidebar-mobile-bar">
+                <span class="sidebar-mobile-spacer"></span>
+                <span class="sidebar-mobile-title"><a href="/">Syntax Check</a></span>
+                <button class="burger-menu" type="button" aria-label="Toggle navigation" aria-expanded="false"></button>
+            </div>
+            <div class="sidebar-content h-card">
+                <div class="sidebar-header">
+
+                    <div class="sidebar-title">
+                        <div class="site-title p-name"><a class="u-url" href="/">Syntax Check</a></div>
+                        <p class="sidebar-subtitle p-note">Musings about Software and Life (in that order)</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-pages">
+                    <ul class="sidebar-links">
+                        <li><a href="/about.html">About Syntax Check</a></li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header>
+                <nav>
+                    <ul>
+                        <li><a href="/categories.html">Categories</a></li>
+                        <li><a href="/tags.html">Tags</a></li>
+                        <li><a href="/series.html">Series</a></li>
+                        <li><a href="/archive.html">Archive</a></li>
+                        <li><a href="/calendar.html">Calendar</a></li>
+                        <li><a href="/graph.html">Graph</a></li>
+                        <li><a href="/feed.xml" title="Subscribe via RSS feed">RSS</a></li>
+                        <li><a href="/feeds/all.atom.xml" title="Subscribe via Atom feed">Atom</a></li>
+                        <li>
+                            <button class="theme-toggle" type="button" aria-label="Toggle theme">
+                                <span class="icon light-icon">☀️</span>
+                                <span class="icon dark-icon">🌙</span>
+                                <span class="theme-label">Theme</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+
+            <main>
+<div class="series-page">
+    <h1>Posts in series "About technically running this blog"</h1>
+    
+
+    <article class="h-entry post-summary">
+    <h2 class="p-name"><a class="u-url" href="/2025/08/03/first-post.html">First Post</a></h2>
+    <time class="dt-published" datetime="2025-08-03T00:00:00"><a href="/2025/" aria-label="Archive for 2025">2025</a>-<a href="/2025/08/" aria-label="Archive for August 2025">08</a>-<a href="/2025/08/03/" aria-label="Archive for August 3, 2025">03</a> 00:00:00</time>            <div class="post-author">By <span class="u-author h-card">Matthias</span></div>
+    <div class="category">
+        <a href="/category/meta/index.html" class="p-category category-link" aria-label="Category: Meta">Meta</a>
+    </div>
+    <div class="post-content e-content">
+        <p>This is my first post. Please be invited to have some diy cake. <a href="https://www.chefkoch.de/rezepte/820481186558221/Zitronenkuchen.html" rel="noopener noreferrer" target="_blank">Recipe</a></p>
+<p><img alt="Blechkuchen" src="https://www.kuechentraumundpurzelbaum.de/wp-content/uploads/2025/08/Blechkuchen-mit-Quarkgitter-12-683x1024.jpg.webp" /></p>
+<p>Useful documents for writing with blogmore:</p>
+<ul>
+<li><a href="https://www.markdownguide.org/cheat-sheet/" rel="noopener noreferrer" target="_blank">Markdown Cheatsheet</a></li>
+<li><a href="https://blogmore.davep.dev/writing_a_post" rel="noopener noreferrer" target="_blank">Writing a post</a></li>
+<li><a href="https://blogmore.davep.dev/writing_a_page/" rel="noopener noreferrer" target="_blank">Writing a page</a></li>
+<li><a href="https://blogmore.davep.dev/writing_a_post/#series" rel="noopener noreferrer" target="_blank">Writing a series</a></li>
+</ul>
+<p>I am planning to maintain this blog with
+<a href="https://github.com/davep/blogmore" rel="noopener noreferrer" target="_blank">Blogmore</a> static site generation
+engine, which looks very well documented. To get used to it I
+just copy and past some examples from the blogmore <a href="https://blogmore.davep.dev/writing_a_post/" rel="noopener noreferrer" target="_blank">Writing a
+Post</a> article.</p>
+<ul>
+<li><strong>some bold text</strong></li>
+<li>
+<ul>
+<li>some italic text*</li>
+</ul>
+</li>
+<li><code>inline code</code></li>
+<li><del>strikethrough</del></li>
+</ul>
+<blockquote>
+<p>block
+quote
+text!</p>
+</blockquote>
+<h2 id="code-exmaple">Code Exmaple</h2>
+<div class="highlight" data-lang="python"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span>
+</code></pre></div>
+
+<h2 id="mermaid-diagram">Mermaid Diagram</h2>
+<p>Blogmore supports <a href="https://mermaid.js.org/" rel="noopener noreferrer" target="_blank">Mermaid Diagrams</a>.
+<pre class="mermaid">graph TD
+    A[Start] --&gt; B[Process]
+    B --&gt; C{Decision}
+    C --&gt;|Yes| D[Success]
+    C --&gt;|No| E[Fail]</pre></p>
+<h2 id="latex-math-rendering">LaTex Math Rendering</h2>
+<div class="math-block">$$
+f(x) = \int_{-\infty}^{\infty} \hat{f}(\xi) e^{2 \pi i x \xi} d\xi
+$$</div>
+<h2 id="a-table">A Table</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code blocks</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Footnotes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Admonitions</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-footnote">A Footnote</h2>
+<p>This is a statement that needs a citation.<sup id="fnref:3-1"><a class="footnote-ref" href="#fn:3-1">1</a></sup></p>
+<h2 id="admonitions">Admonitions</h2>
+<div class="admonition admonition-note">
+<div class="admonition-title">ℹ️ Note</div>
+<div class="admonition-content">
+<p>Useful information that readers should know.</p>
+</div>
+</div>
+<div class="admonition admonition-tip">
+<div class="admonition-title">💡 Tip</div>
+<div class="admonition-content">
+<p>A helpful suggestion for doing things better.</p>
+</div>
+</div>
+<div class="admonition admonition-important">
+<div class="admonition-title">❗ Important</div>
+<div class="admonition-content">
+<p>Key information that readers must not miss.</p>
+</div>
+</div>
+<div class="admonition admonition-warning">
+<div class="admonition-title">⚠️ Warning</div>
+<div class="admonition-content">
+<p>Urgent information that needs immediate attention.</p>
+</div>
+</div>
+<div class="admonition admonition-caution">
+<div class="admonition-title">🚨 Caution</div>
+<div class="admonition-content">
+<p>Advice about risks or negative outcomes.</p>
+</div>
+</div>
+<div class="admonition admonition-warning">
+<div class="admonition-title">⚠️ Warning</div>
+<div class="admonition-content">
+<p>Changing the blogmore configuration file while the blogmore server
+is running somehow starts repeating a change detection</p>
+<p><em>Detected change in config file blogmore.yaml, reloading and
+regenerating site...</em></p>
+<p>so, note to self: better don’t edit the configuration file with
+blogmore server running.</p>
+</div>
+</div>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:3-1">
+<p>The source of the citation.&#160;<a class="footnote-backref" href="#fnref:3-1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    </div>
+    <div class="tags">
+        <a href="/tag/blogmore/index.html" class="p-category tag" aria-label="Tag: blogmore">blogmore</a>
+    </div>
+</article>
+
+
+    
+</div>
+            </main>
+
+            <footer>
+                <p>Generated with <a href="https://blogmore.davep.dev/" target="_blank" rel="noopener noreferrer">BlogMore</a> v2.43.0</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
