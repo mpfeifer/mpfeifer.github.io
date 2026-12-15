@@ -2,11 +2,201 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>.</id>
   <title>Syntax Check</title>
-  <updated>2026-08-05T10:43:48.398962+00:00</updated>
+  <updated>2026-12-15T17:51:57.609074+00:00</updated>
   <link href="./feeds/all.atom.xml" rel="self"/>
   <link href="." rel="alternate"/>
   <generator uri="https://lkiesow.github.io/python-feedgen" version="1.0.0">python-feedgen</generator>
   <subtitle>Latest posts from Syntax Check</subtitle>
+  <entry>
+    <id>./2026/09/02/taming-the-boilerplate.html</id>
+    <title>Taming the Boilerplate</title>
+    <updated>2026-09-02T00:00:00+00:00</updated>
+    <content type="html">&lt;p&gt;Admittedly, not every line of code is a proof of the developers genius. And I
+don’t mean that in a negative or insulting way :-) I am refering to lines of code
+that are to be repeated every now and then and that one is tired to re-type for
+the 23rd time. There are projects like &lt;a href="https://projectlombok.org/" rel="noopener noreferrer" target="_blank"&gt;Lombok&lt;/a&gt;
+that try to take away some of the burden that repeated task put on a developers
+shoulders. &lt;/p&gt;
+&lt;p&gt;Java entity classes usually have only a couple of data fields and quiet some
+boilerplate for all those get and set functions. This &lt;em&gt;problem&lt;/em&gt; is tackled by
+Project Lombok. A data entity defined with the help of Lombok annotations looks very
+slim:&lt;/p&gt;
+&lt;div class="highlight" data-lang="java"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nd"&gt;@Getter&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nd"&gt;@Setter&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nd"&gt;@NoArgsConstructor&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nd"&gt;@AllArgsConstructor&lt;/span&gt;
+&lt;span class="kd"&gt;public&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;User&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;implements&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;Serializable&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;
+
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="kd"&gt;private&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;String&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;firstName&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="kd"&gt;private&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;String&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;lastName&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="kd"&gt;private&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;height&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+
+&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Lombok adds the necessary constructors, getters and setters (getFirstName, getLastName,
+getHeight, etc.), by constructing AST nodes representing the correpsonding
+method declarations and injecting these into the class body before byte code is
+generated.&lt;/p&gt;
+&lt;p&gt;And that’s actually a good thing. It’s not to be considered to be a
+shortcut or cheating. It is a smart way to deal with repetitive sourcecode.&lt;/p&gt;
+&lt;p&gt;GNU Emacs also brings packages to spare me some typing - to reduce
+the amount of key strokes necessary to produce a certain text, so to
+say. These packages can be categorized in three levels&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;On a snippet basis&lt;br&gt;
+   These are packages that expand some text into other text. Usually
+   other text is longer than some text to spare some typing. An
+   example would be a snippet that expands into a while loop in some
+   programming language.&lt;/li&gt;
+&lt;li&gt;On a file basis&lt;br&gt;
+   These are packages that insert template content into newly created
+   files. When writing a new html file the package might insert some
+   html skeleton into the empty file.&lt;/li&gt;
+&lt;li&gt;On a project basis&lt;br&gt;
+   These are packages that provide a set of files when starting a more
+   complex project.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1 id="snippets"&gt;Snippets&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/emacs-mirror/emacs/blob/master/lisp/tempo.el" rel="noopener noreferrer" target="_blank"&gt;Tempo&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/minad/tempel" rel="noopener noreferrer" target="_blank"&gt;Tempel&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://elpa.gnu.org/packages/yasnippet.html" rel="noopener noreferrer" target="_blank"&gt;Yasnippets&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Tempo is around for a couple of decades already and ships with
+Emacs. Tempel and Yasnippets are not so seasoned and need to be
+installed manually. All three provide ways to define snippets.&lt;/p&gt;
+&lt;h2 id="tempo"&gt;Tempo&lt;/h2&gt;
+&lt;div class="highlight" data-lang="lisp"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;require&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;'tempo&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+
+&lt;span class="c1"&gt;;; Enable interactive prompts for (p "Prompt: " var)&lt;/span&gt;
+&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="k"&gt;setq&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;tempo-interactive&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;t&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+
+&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;tempo-define-template&lt;/span&gt;
+&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"java-class"&lt;/span&gt;
+&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;'&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;"public class "&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;p&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"Class name: "&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;name&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;" {"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;n&amp;gt;&lt;/span&gt;
+&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="nv"&gt;n&amp;gt;&lt;/span&gt;
+&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="s"&gt;"public "&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;s&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;name&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"() {"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;n&amp;gt;&lt;/span&gt;
+&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="nv"&gt;p&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;n&lt;/span&gt;
+&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="s"&gt;"}"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;n&amp;gt;&lt;/span&gt;
+&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="nv"&gt;n&amp;gt;&lt;/span&gt;
+&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="s"&gt;"}"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;&amp;gt;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"jclass"&lt;/span&gt;
+&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"Insert a basic Java class skeleton."&lt;/span&gt;
+&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;nil&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;The tempo snippets system is best documented in the corresponding
+emacs lisp file tempo.el and of course the help system, where the
+tempo-define-template function is a good entry point. Tempo snippets
+are defined within some emacs lisp file with the tempo-define-template
+function.&lt;/p&gt;
+&lt;h2 id="yasnippet"&gt;Yasnippet&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://github.com/joaotavora/yasnippet" rel="noopener noreferrer" target="_blank"&gt;Yasnippet&lt;/a&gt; is also a
+template system. It comes with an extensive set of templates already and is
+easy extendible. It claims to be inspired by some other text editor’s
+template system and has a &lt;a href="https://github.com/joaotavora/yasnippet" rel="noopener noreferrer" target="_blank"&gt;github
+page&lt;/a&gt; repository. Yasnippet also comes
+with a nice &lt;a href="https://joaotavora.github.io/yasnippet/" rel="noopener noreferrer" target="_blank"&gt;manual&lt;/a&gt;.
+In Yasnippet a snippet is a file that lives in one of the directories in
+yas-snippet-dirs. These folders basically contain a directory for each
+major mode that has some snippets.&lt;/p&gt;
+&lt;p&gt;A snippet file contains a header part that describes the snippet and a
+body part that contains the actual snippet text.&lt;/p&gt;
+&lt;p&gt;It keep writing snippets from time to time and I find it very
+intuitive. For example I have this snippet&lt;/p&gt;
+&lt;div class="highlight" data-lang="text"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;# key: ...
+# name: Horizontal Ellipsis
+# condition: t
+# contributor: Matthias
+# --
+…
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;This snippet has a key parameter with the value ‘...’, that I can then
+expand to the content of the body part. Which, in this case, is the
+character ’…’. 
+In a snippet files I can also call emacs lisp functions. For Example I
+have a snippet that expands to a java class file template, that
+automagically determines the package path. Which spares me some typing.&lt;/p&gt;
+&lt;h2 id="tempel"&gt;Tempel&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://github.com/minad/tempel" rel="noopener noreferrer" target="_blank"&gt;Tempel&lt;/a&gt; claims to be a worthy
+successor for tempo (which dates back to 1994). Tempel is the newest
+of the three snippets systems and claims to be simple and tiny. I have
+to admit that I am fine with yasnippet and never looked in to tempel.
+The tempel github page also lists a couple other template systems and
+a demo of what tempel can do.&lt;/p&gt;
+&lt;h1 id="file-templates"&gt;File templates&lt;/h1&gt;
+&lt;p&gt;Some files start with some well defined content. For example HTML
+files always contain a head and a body, wrapped in a html tag. Or a
+Java file contains a package delcaration, a class declaration and
+maybe the authors personal import statements. That’s when Emacs
+provides
+&lt;a href="https://github.com/emacs-mirror/emacs/blob/master/lisp/autoinsert.el" rel="noopener noreferrer" target="_blank"&gt;auto-insert-mode&lt;/a&gt;.
+This mode, once activated using (auto-insert-mode), inserts content
+into newly created files.&lt;br&gt;
+A file template can be considered to be a larger text snippet. It is
+infact possible to have emacs auto-insert look as the newly inserted
+cotent as a yasnippet snippet!&lt;/p&gt;
+&lt;div class="highlight" data-lang="lisp"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;defun&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;yasx/insert-and-expand&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;snippet&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="s"&gt;"Insert name of a yasnippet SNIPPET and expand it immediately."&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;insert&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;snippet&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;yas-expand&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+
+&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;defun&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;yasx/auto-insert-template-for-java&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="s"&gt;"Get template name for current buffer."&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;cond&lt;/span&gt;
+&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="nv"&gt;string-match-p&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"/src/test/java/"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;buffer-file-name&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="s"&gt;"auto-insert-test"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;   &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="no"&gt;t&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="s"&gt;"auto-insert-class"&lt;/span&gt;&lt;span class="p"&gt;)))&lt;/span&gt;
+
+&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;defun&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;yasx/insert-java-template&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="s"&gt;"Action for java auto-insert-alist."&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;yasx/insert-and-expand&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;yasx/auto-insert-template-for-java&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;save-excursion&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;indent-region&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;point-min&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;point-max&lt;/span&gt;&lt;span class="p"&gt;))))&lt;/span&gt;
+
+&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;add-to-list&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;'auto-insert-alist&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="o"&gt;'&lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="nv"&gt;java-ts-mode&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"Java Class File"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;yasx/insert-java-template&lt;/span&gt;&lt;span class="p"&gt;)))&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Those little helper functions with the un-intuitive names choose a
+yasnippet snippet key (either auto-insert-test or auto-insert-class),
+and expand the snippet using yasnippet provided function yas-expand,
+which takes the text before point, looks for a snippet key and
+exapands it. Since this functions are run by auto-insert, whenever I
+open a new empty file I am asked if I want to insert the default
+content which results in yasx/insert-java-template beeing run.&lt;/p&gt;
+&lt;h1 id="project-templates"&gt;Project Templates&lt;/h1&gt;
+&lt;p&gt;Let’s say I want to write a web page. Even if this would be based on a
+single index.html file I usually prefer to have style sheets and
+javascript in a seperate files. So that index.html would be
+accompanied by index.css and index.js. In order to get this set up
+manually I would have to open three files. I think that auto-insert-mode
+could take care for this, but it would involve some emacs lisp
+writing. And what about more complex projects? Let’s say I want to
+start a new Java project that is based on the maven build tool? I will
+very likely need a pom.xml file and a directory structure having the
+usual suspects: src/main/java, src/test/java, etc. What if I have to
+start maven based Java projects a lot? Maybe I am still learning and
+enjoy solving some programming exercises about data structures and
+algorithms every now and then? Or I just wrote my first chrome
+extension and the next time I do not want to start at zero?
+I would want a manifest file and a readme and some sample html and js
+that I can build on? That’s where
+&lt;a href="https://github.com/mpfeifer/pto.el" rel="noopener noreferrer" target="_blank"&gt;PTO&lt;/a&gt; - the project template
+organizer comes into play. PTO maintains a list of directories that
+are considered project templates. Once I start a new project the
+template is copied to a target destination and I fill in some
+placeholder values to individualize the template.&lt;/p&gt;
+&lt;h1 id="wrapping-it-up"&gt;Wrapping it up&lt;/h1&gt;
+&lt;p&gt;There is a lot of reptition in application development, especially when
+you start projects frequently. With snippet expansions a lot of these
+repitition can be shortcut to a few key strokes. Extending the concept to files
+and projects is easily possible and worth the try.&lt;/p&gt;</content>
+    <link href="./2026/09/02/taming-the-boilerplate.html"/>
+    <category term="Emacs"/>
+    <category term="emacs"/>
+    <published>2026-09-02T00:00:00+00:00</published>
+  </entry>
   <entry>
     <id>./2025/08/03/first-post.html</id>
     <title>First Post</title>
@@ -42,7 +232,7 @@ text!&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h1 id="code-exmaple"&gt;Code Exmaple&lt;/h1&gt;
 &lt;div class="highlight" data-lang="python"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;greet&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
-    &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="sa"&gt;f&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Hello, &lt;/span&gt;&lt;span class="si"&gt;{&lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;!&amp;quot;&lt;/span&gt;
+    &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="sa"&gt;f&lt;/span&gt;&lt;span class="s2"&gt;"Hello, &lt;/span&gt;&lt;span class="si"&gt;{&lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;!"&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h1 id="mermaid-diagram"&gt;Mermaid Diagram&lt;/h1&gt;
@@ -84,7 +274,7 @@ $$&lt;/div&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h1 id="a-footnote"&gt;A Footnote&lt;/h1&gt;
-&lt;p&gt;This is a statement that needs a citation.&lt;sup id="fnref:3-1"&gt;&lt;a class="footnote-ref" href="#fn:3-1"&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;This is a statement that needs a citation.&lt;sup id="fnref:5-1"&gt;&lt;a class="footnote-ref" href="#fn:5-1"&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
 &lt;h1 id="admonitions"&gt;Admonitions&lt;/h1&gt;
 &lt;div class="admonition admonition-note"&gt;
 &lt;div class="admonition-title"&gt;ℹ️ Note&lt;/div&gt;
@@ -130,14 +320,104 @@ blogmore server running.&lt;/p&gt;
 &lt;div class="footnote"&gt;
 &lt;hr /&gt;
 &lt;ol&gt;
-&lt;li id="fn:3-1"&gt;
-&lt;p&gt;The source of the citation.&amp;#160;&lt;a class="footnote-backref" href="#fnref:3-1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;li id="fn:5-1"&gt;
+&lt;p&gt;The source of the citation.&amp;#160;&lt;a class="footnote-backref" href="#fnref:5-1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;/div&gt;</content>
     <link href="./2025/08/03/first-post.html"/>
     <category term="Meta"/>
     <category term="blogmore"/>
+    <published>2025-08-03T00:00:00+00:00</published>
+  </entry>
+  <entry>
+    <id>./2025/08/03/streamline.html</id>
+    <title>Mode Lines Galore</title>
+    <updated>2025-08-03T00:00:00+00:00</updated>
+    <content type="html">&lt;h1 id="the-emacs-mode-line"&gt;The Emacs Mode Line&lt;/h1&gt;
+&lt;p&gt;Have you ever wondered where the very informative
+&lt;a href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Mode-Line.html" rel="noopener noreferrer" target="_blank"&gt;mode-line&lt;/a&gt;
+is coming from and where it gets all the usefull information from,
+that it is displaying?
+The mode-line is based on a variable called
+&lt;a href="https://www.gnu.org/software/emacs/manual/html_node/elisp/Mode-Line-Format" rel="noopener noreferrer" target="_blank"&gt;mode-line-format&lt;/a&gt;. This
+varible basically holds a building plan for the mode-line and
+emacs reads it and build the mode-line from that. By default
+Emacs' approach is to maintain one single giant mode-line-format that
+provides for every major-mode some more or less useful information. As a user I can customize some aspects of the mode-line.
+I somehow would prefer my emacs to have a dedicated mode-line-format for each major
+mode I am working with. And since this is Emacs I can write me
+some Emacs Lisp and see where t gets me :-) - I suspect later there will
+be some redundency in the different mode-line-formats and I end up
+applying a single change multiple times, but let's see.&lt;/p&gt;
+&lt;h1 id="introducing-streamline"&gt;Introducing Streamline&lt;/h1&gt;
+&lt;p&gt;My idea is to have an
+&lt;a href="https://www.gnu.org/software/emacs/manual/html_node/elisp/Association-Lists.html" rel="noopener noreferrer" target="_blank"&gt;alist&lt;/a&gt;
+that maps major modes to their mode-line-format. Then, when the
+major-mode is loaded, it picks up it’s mode-line-format.
+So I would like to have a function to put a major-mode/mode-line pair
+into the alist and a function to receive a mode-line-format for a
+given major-mode. And because the mode-line-format is local now, i
+have to make it so first. I will also have setup the "picking up" part.&lt;/p&gt;
+&lt;div class="highlight" data-lang="lisp"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;setq-default&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;mode-line-format&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;nil&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+
+&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;defvar&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;sl/mode-line-formats&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="no"&gt;nil&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="s"&gt;"An association list mapping major mode symbols to their mode-line formats.&lt;/span&gt;
+&lt;span class="s"&gt;Each element is a key-value pair of the form (MAJOR-MODE . FORMAT-LIST)."&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+
+&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;defun&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;sl/add-format&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;mode&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;format&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="s"&gt;"Add or update the mode-line FORMAT for the specified major MODE in `sl/mode-line-formats`.&lt;/span&gt;
+
+&lt;span class="s"&gt;MODE should be a symbol representing a major mode (e.g., 'org-mode).&lt;/span&gt;
+&lt;span class="s"&gt;FORMAT should be a list describing the mode-line structure."&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="c1"&gt;;; `setf` with `alist-get` updates the value if MODE already exists in the alist,&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="c1"&gt;;; or appends a new key-value pair if MODE is not found.&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;setf&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;alist-get&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;mode&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;sl/mode-line-formats&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;format&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+
+&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;defun&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;sl/get-mode-line-format&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;mode&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="s"&gt;"Retrieve the mode-line format associated with the major MODE from `mp/mode-line-formats`.&lt;/span&gt;
+
+&lt;span class="s"&gt;Returns the format list if found, or nil if MODE is not registered."&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="c1"&gt;;; Look up the format list corresponding to the MODE key in the alist.&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;alist-get&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;mode&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;sl/mode-line-formats&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;I would also want to provide mode-lines for some modes I am using
+and a default mode-line that is loaded if there is no specific
+mode-line-format. The idea is, that over time i can fine tune these
+mode lines and tailor them to my needs.&lt;/p&gt;
+&lt;h2 id="a-default-mode-line-format"&gt;A default mode-line-format&lt;/h2&gt;
+&lt;div class="highlight" data-lang="lisp"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;defun&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;mp/git-branch-mode-line&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="s"&gt;"Return formatted Git branch for the mode line if in a Git repo."&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;when-let*&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="nv"&gt;file&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;buffer-file-name&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+&lt;span class="w"&gt;              &lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="nb"&gt;eq&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;vc-backend&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;file&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;'Git&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+&lt;span class="w"&gt;              &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;branch&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;vc-git--symbolic-ref&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;file&lt;/span&gt;&lt;span class="p"&gt;)))&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;format&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"🪾 %s "&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;branch&lt;/span&gt;&lt;span class="p"&gt;)))&lt;/span&gt;
+
+&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;defvar&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;sl/default-mode-line&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="o"&gt;'&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s"&gt;"%e"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;mode-line-front-space&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="ss"&gt;:eval&lt;/span&gt;
+&lt;span class="w"&gt;     &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;format&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"%s ‖ %s ‖ %s ‖ %s"&lt;/span&gt;
+&lt;span class="w"&gt;             &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;all-the-icons-icon-for-mode&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;major-mode&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt;           &lt;/span&gt;&lt;span class="c1"&gt;;; major mode icon&lt;/span&gt;
+&lt;span class="w"&gt;             &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;vc-root-dir&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt;                                      &lt;/span&gt;&lt;span class="c1"&gt;;; project root dir&lt;/span&gt;
+&lt;span class="w"&gt;             &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;buffer-name&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt;                                      &lt;/span&gt;&lt;span class="c1"&gt;;; buffer name / mode-line-buffer-identification&lt;/span&gt;
+&lt;span class="w"&gt;             &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;when-let*&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="nv"&gt;file&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;buffer-file-name&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;&lt;span class="w"&gt;              &lt;/span&gt;&lt;span class="c1"&gt;;; git branch&lt;/span&gt;
+&lt;span class="w"&gt;                         &lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="nb"&gt;eq&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;vc-backend&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;file&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;'Git&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+&lt;span class="w"&gt;                         &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;branch&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nv"&gt;vc-git--symbolic-ref&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;file&lt;/span&gt;&lt;span class="p"&gt;)))&lt;/span&gt;
+&lt;span class="w"&gt;               &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;format&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"🪾 %s "&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;branch&lt;/span&gt;&lt;span class="p"&gt;))))&lt;/span&gt;
+
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="nv"&gt;mode-line-format-right-align&lt;/span&gt;
+
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="ss"&gt;:eval&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;when&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;and&lt;/span&gt;
+&lt;span class="w"&gt;                  &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;boundp&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nv"&gt;flymake-mode&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;                  &lt;/span&gt;&lt;span class="nv"&gt;flymake-mode&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="w"&gt;             &lt;/span&gt;&lt;span class="nv"&gt;flymake-mode-line-format&lt;/span&gt;&lt;span class="p"&gt;))))&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;h2 id="a-mode-line-format-for-xml-mode"&gt;A mode-line-format for xml-mode&lt;/h2&gt;</content>
+    <link href="./2025/08/03/streamline.html"/>
+    <category term="Emacs"/>
+    <category term="emacs"/>
     <published>2025-08-03T00:00:00+00:00</published>
   </entry>
 </feed>

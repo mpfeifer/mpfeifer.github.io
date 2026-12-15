@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="blogmore v2.44.2">
+<link rel="canonical" href="./2026/09/index.html">    <title>Posts from September 2026 - Syntax Check</title>
+    <link rel="stylesheet" href="/static/style.css?v=1797357117">
+    <link rel="stylesheet" href="/static/code.css?v=1797357117">
+    <link rel="alternate" type="application/rss+xml" title="Syntax Check - RSS Feed" href="./feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="Syntax Check - Atom Feed" href="./feeds/all.atom.xml">
+    <meta name="author" content="Matthias">
+<meta property="og:title" content="Posts from September 2026 - Syntax Check">
+<meta property="og:type" content="website">
+<meta property="og:url" content="./2026/09/index.html">
+<meta property="og:site_name" content="Syntax Check">
+<meta name="keywords" content="Emacs, Python, LLM, Machine Learning, Angular">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Posts from September 2026 - Syntax Check">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "./"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Posts from September 2026 - Syntax Check",
+    "item": "./2026/09/index.html"
+  }]
+}
+</script>
+
+    <script src="/static/theme.js?v=1797357117"></script>
+    <script src="/static/codeblocks.js?v=1797357117" defer></script>
+<link rel="stylesheet" href="/static/archive.css?v=1797357117">
+</head>
+<body>
+    <div class="site-container">
+        <aside class="sidebar">
+            <div class="sidebar-mobile-bar">
+                <span class="sidebar-mobile-spacer"></span>
+                <span class="sidebar-mobile-title"><a href="/">Syntax Check</a></span>
+                <button class="burger-menu" type="button" aria-label="Toggle navigation" aria-expanded="false"></button>
+            </div>
+            <div class="sidebar-content h-card">
+                <div class="sidebar-header">
+
+                    <div class="sidebar-title">
+                        <div class="site-title p-name"><a class="u-url" href="/">Syntax Check</a></div>
+                        <p class="sidebar-subtitle p-note">Miscellaneous Blog-O-Rama</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-pages">
+                    <ul class="sidebar-links">
+                        <li><a href="/about.html">About Syntax Check</a></li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header>
+                <nav>
+                    <ul>
+                        <li><a href="/categories.html">Categories</a></li>
+                        <li><a href="/tags.html">Tags</a></li>
+                        <li><a href="/series.html">Series</a></li>
+                        <li><a href="/archive.html">Archive</a></li>
+                        <li><a href="/calendar.html">Calendar</a></li>
+                        <li><a href="/graph.html">Graph</a></li>
+                        <li><a href="/feed.xml" title="Subscribe via RSS feed">RSS</a></li>
+                        <li><a href="/feeds/all.atom.xml" title="Subscribe via Atom feed">Atom</a></li>
+                        <li>
+                            <button class="theme-toggle" type="button" aria-label="Toggle theme">
+                                <span class="icon light-icon">☀️</span>
+                                <span class="icon dark-icon">🌙</span>
+                                <span class="theme-label">Theme</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+
+            <main>
+<div class="archive">
+    <h1>Posts from September 2026</h1>
+    
+
+    <article class="h-entry post-summary">
+    <h2 class="p-name"><a class="u-url" href="/2026/09/02/taming-the-boilerplate.html">Taming the Boilerplate</a></h2>
+    <time class="dt-published" datetime="2026-09-02T00:00:00"><a href="/2026/" aria-label="Archive for 2026">2026</a>-<a href="/2026/09/" aria-label="Archive for September 2026">09</a>-<a href="/2026/09/02/" aria-label="Archive for September 2, 2026">02</a> 00:00:00</time>    <div class="category">
+        <a href="/category/emacs/index.html" class="p-category category-link" aria-label="Category: Emacs">Emacs</a>
+    </div>
+    <div class="post-content e-content">
+        <p>Admittedly, not every line of code is a proof of the developers genius. And I
+don’t mean that in a negative or insulting way :-) I am refering to lines of code
+that are to be repeated every now and then and that one is tired to re-type for
+the 23rd time. There are projects like <a href="https://projectlombok.org/" rel="noopener noreferrer" target="_blank">Lombok</a>
+that try to take away some of the burden that repeated task put on a developers
+shoulders. </p>
+<p>Java entity classes usually have only a couple of data fields and quiet some
+boilerplate for all those get and set functions. This <em>problem</em> is tackled by
+Project Lombok. A data entity defined with the help of Lombok annotations looks very
+slim:</p>
+<div class="highlight" data-lang="java"><pre><span></span><code><span class="nd">@Getter</span><span class="w"> </span><span class="nd">@Setter</span><span class="w"> </span><span class="nd">@NoArgsConstructor</span><span class="w"> </span><span class="nd">@AllArgsConstructor</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">User</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Serializable</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">firstName</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">lastName</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">height</span><span class="p">;</span>
+
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Lombok adds the necessary constructors, getters and setters (getFirstName, getLastName,
+getHeight, etc.), by constructing AST nodes representing the correpsonding
+method declarations and injecting these into the class body before byte code is
+generated.</p>
+<p>And that’s actually a good thing. It’s not to be considered to be a
+shortcut or cheating. It is a smart way to deal with repetitive sourcecode.</p>
+<p>GNU Emacs also brings packages to spare me some typing - to reduce
+the amount of key strokes necessary to produce a certain text, so to
+say. These packages can be categorized in three levels</p>
+<ol>
+<li>On a snippet basis<br>
+   These are packages that expand some text into other text. Usually
+   other text is longer than some text to spare some typing. An
+   example would be a snippet that expands into a while loop in some
+   programming language.</li>
+<li>On a file basis<br>
+   These are packages that insert template content into newly created
+   files. When writing a new html file the package might insert some
+   html skeleton into the empty file.</li>
+<li>On a project basis<br>
+   These are packages that provide a set of files when starting a more
+   complex project.</li>
+</ol>
+<h2 id="snippets">Snippets</h2>
+<ul>
+<li><a href="https://github.com/emacs-mirror/emacs/blob/master/lisp/tempo.el" rel="noopener noreferrer" target="_blank">Tempo</a></li>
+<li><a href="https://github.com/minad/tempel" rel="noopener noreferrer" target="_blank">Tempel</a></li>
+<li><a href="https://elpa.gnu.org/packages/yasnippet.html" rel="noopener noreferrer" target="_blank">Yasnippets</a></li>
+</ul>
+<p>Tempo is around for a couple of decades already and ships with
+Emacs. Tempel and Yasnippets are not so seasoned and need to be
+installed manually. All three provide ways to define snippets.</p>
+<h3 id="tempo">Tempo<a aria-label="Link to this heading" class="heading-anchor" href="#tempo">¶</a></h3>
+<div class="highlight" data-lang="lisp"><pre><span></span><code><span class="p">(</span><span class="nb">require</span><span class="w"> </span><span class="ss">'tempo</span><span class="p">)</span>
+
+<span class="c1">;; Enable interactive prompts for (p "Prompt: " var)</span>
+<span class="p">(</span><span class="k">setq</span><span class="w"> </span><span class="nv">tempo-interactive</span><span class="w"> </span><span class="no">t</span><span class="p">)</span>
+
+<span class="p">(</span><span class="nv">tempo-define-template</span>
+<span class="w"> </span><span class="s">"java-class"</span>
+<span class="w"> </span><span class="o">'</span><span class="p">(</span><span class="s">"public class "</span><span class="w"> </span><span class="p">(</span><span class="nv">p</span><span class="w"> </span><span class="s">"Class name: "</span><span class="w"> </span><span class="nv">name</span><span class="p">)</span><span class="w"> </span><span class="s">" {"</span><span class="w"> </span><span class="nv">n&gt;</span>
+<span class="w">   </span><span class="nv">n&gt;</span>
+<span class="w">   </span><span class="s">"public "</span><span class="w"> </span><span class="p">(</span><span class="nv">s</span><span class="w"> </span><span class="nv">name</span><span class="p">)</span><span class="w"> </span><span class="s">"() {"</span><span class="w"> </span><span class="nv">n&gt;</span>
+<span class="w">   </span><span class="nv">p</span><span class="w"> </span><span class="nv">n</span>
+<span class="w">   </span><span class="s">"}"</span><span class="w"> </span><span class="nb">&gt;</span><span class="w"> </span><span class="nv">n&gt;</span>
+<span class="w">   </span><span class="nv">n&gt;</span>
+<span class="w">   </span><span class="s">"}"</span><span class="w"> </span><span class="nb">&gt;</span><span class="p">)</span>
+<span class="w"> </span><span class="s">"jclass"</span>
+<span class="w"> </span><span class="s">"Insert a basic Java class skeleton."</span>
+<span class="w"> </span><span class="no">nil</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The tempo snippets system is best documented in the corresponding
+emacs lisp file tempo.el and of course the help system, where the
+tempo-define-template function is a good entry point. Tempo snippets
+are defined within some emacs lisp file with the tempo-define-template
+function.</p>
+<h3 id="yasnippet">Yasnippet<a aria-label="Link to this heading" class="heading-anchor" href="#yasnippet">¶</a></h3>
+<p><a href="https://github.com/joaotavora/yasnippet" rel="noopener noreferrer" target="_blank">Yasnippet</a> is also a
+template system. It comes with an extensive set of templates already and is
+easy extendible. It claims to be inspired by some other text editor’s
+template system and has a <a href="https://github.com/joaotavora/yasnippet" rel="noopener noreferrer" target="_blank">github
+page</a> repository. Yasnippet also comes
+with a nice <a href="https://joaotavora.github.io/yasnippet/" rel="noopener noreferrer" target="_blank">manual</a>.
+In Yasnippet a snippet is a file that lives in one of the directories in
+yas-snippet-dirs. These folders basically contain a directory for each
+major mode that has some snippets.</p>
+<p>A snippet file contains a header part that describes the snippet and a
+body part that contains the actual snippet text.</p>
+<p>It keep writing snippets from time to time and I find it very
+intuitive. For example I have this snippet</p>
+<div class="highlight" data-lang="text"><pre><span></span><code># key: ...
+# name: Horizontal Ellipsis
+# condition: t
+# contributor: Matthias
+# --
+…
+</code></pre></div>
+
+<p>This snippet has a key parameter with the value ‘...’, that I can then
+expand to the content of the body part. Which, in this case, is the
+character ’…’. 
+In a snippet files I can also call emacs lisp functions. For Example I
+have a snippet that expands to a java class file template, that
+automagically determines the package path. Which spares me some typing.</p>
+<h3 id="tempel">Tempel<a aria-label="Link to this heading" class="heading-anchor" href="#tempel">¶</a></h3>
+<p><a href="https://github.com/minad/tempel" rel="noopener noreferrer" target="_blank">Tempel</a> claims to be a worthy
+successor for tempo (which dates back to 1994). Tempel is the newest
+of the three snippets systems and claims to be simple and tiny. I have
+to admit that I am fine with yasnippet and never looked in to tempel.
+The tempel github page also lists a couple other template systems and
+a demo of what tempel can do.</p>
+<h2 id="file-templates">File templates</h2>
+<p>Some files start with some well defined content. For example HTML
+files always contain a head and a body, wrapped in a html tag. Or a
+Java file contains a package delcaration, a class declaration and
+maybe the authors personal import statements. That’s when Emacs
+provides
+<a href="https://github.com/emacs-mirror/emacs/blob/master/lisp/autoinsert.el" rel="noopener noreferrer" target="_blank">auto-insert-mode</a>.
+This mode, once activated using (auto-insert-mode), inserts content
+into newly created files.<br>
+A file template can be considered to be a larger text snippet. It is
+infact possible to have emacs auto-insert look as the newly inserted
+cotent as a yasnippet snippet!</p>
+<div class="highlight" data-lang="lisp"><pre><span></span><code><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">yasx/insert-and-expand</span><span class="w"> </span><span class="p">(</span><span class="nv">snippet</span><span class="p">)</span>
+<span class="w">  </span><span class="s">"Insert name of a yasnippet SNIPPET and expand it immediately."</span>
+<span class="w">  </span><span class="p">(</span><span class="nv">insert</span><span class="w"> </span><span class="nv">snippet</span><span class="p">)</span>
+<span class="w">  </span><span class="p">(</span><span class="nv">yas-expand</span><span class="p">))</span>
+
+<span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">yasx/auto-insert-template-for-java</span><span class="w"> </span><span class="p">()</span>
+<span class="w">  </span><span class="s">"Get template name for current buffer."</span>
+<span class="w">  </span><span class="p">(</span><span class="nb">cond</span>
+<span class="w">   </span><span class="p">((</span><span class="nv">string-match-p</span><span class="w"> </span><span class="s">"/src/test/java/"</span><span class="w"> </span><span class="p">(</span><span class="nv">buffer-file-name</span><span class="p">))</span>
+<span class="w">    </span><span class="s">"auto-insert-test"</span><span class="p">)</span>
+<span class="w">   </span><span class="p">(</span><span class="no">t</span>
+<span class="w">    </span><span class="s">"auto-insert-class"</span><span class="p">)))</span>
+
+<span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">yasx/insert-java-template</span><span class="w"> </span><span class="p">()</span>
+<span class="w">  </span><span class="s">"Action for java auto-insert-alist."</span>
+<span class="w">  </span><span class="p">(</span><span class="nv">yasx/insert-and-expand</span><span class="w"> </span><span class="p">(</span><span class="nv">yasx/auto-insert-template-for-java</span><span class="p">))</span>
+<span class="w">  </span><span class="p">(</span><span class="nv">save-excursion</span>
+<span class="w">    </span><span class="p">(</span><span class="nv">indent-region</span><span class="w"> </span><span class="p">(</span><span class="nv">point-min</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nv">point-max</span><span class="p">))))</span>
+
+<span class="p">(</span><span class="nv">add-to-list</span><span class="w"> </span><span class="ss">'auto-insert-alist</span>
+<span class="w">  </span><span class="o">'</span><span class="p">((</span><span class="nv">java-ts-mode</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="s">"Java Class File"</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">yasx/insert-java-template</span><span class="p">)))</span>
+</code></pre></div>
+
+<p>Those little helper functions with the un-intuitive names choose a
+yasnippet snippet key (either auto-insert-test or auto-insert-class),
+and expand the snippet using yasnippet provided function yas-expand,
+which takes the text before point, looks for a snippet key and
+exapands it. Since this functions are run by auto-insert, whenever I
+open a new empty file I am asked if I want to insert the default
+content which results in yasx/insert-java-template beeing run.</p>
+<h2 id="project-templates">Project Templates</h2>
+<p>Let’s say I want to write a web page. Even if this would be based on a
+single index.html file I usually prefer to have style sheets and
+javascript in a seperate files. So that index.html would be
+accompanied by index.css and index.js. In order to get this set up
+manually I would have to open three files. I think that auto-insert-mode
+could take care for this, but it would involve some emacs lisp
+writing. And what about more complex projects? Let’s say I want to
+start a new Java project that is based on the maven build tool? I will
+very likely need a pom.xml file and a directory structure having the
+usual suspects: src/main/java, src/test/java, etc. What if I have to
+start maven based Java projects a lot? Maybe I am still learning and
+enjoy solving some programming exercises about data structures and
+algorithms every now and then? Or I just wrote my first chrome
+extension and the next time I do not want to start at zero?
+I would want a manifest file and a readme and some sample html and js
+that I can build on? That’s where
+<a href="https://github.com/mpfeifer/pto.el" rel="noopener noreferrer" target="_blank">PTO</a> - the project template
+organizer comes into play. PTO maintains a list of directories that
+are considered project templates. Once I start a new project the
+template is copied to a target destination and I fill in some
+placeholder values to individualize the template.</p>
+<h2 id="wrapping-it-up">Wrapping it up</h2>
+<p>There is a lot of reptition in application development, especially when
+you start projects frequently. With snippet expansions a lot of these
+repitition can be shortcut to a few key strokes. Extending the concept to files
+and projects is easily possible and worth the try.</p>
+    </div>
+    <div class="tags">
+        <a href="/tag/emacs/index.html" class="p-category tag" aria-label="Tag: emacs">emacs</a>
+    </div>
+</article>
+
+
+    
+</div>
+            </main>
+
+            <footer>
+                <p>Generated with <a href="https://blogmore.davep.dev/" target="_blank" rel="noopener noreferrer">BlogMore</a> v2.44.2</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

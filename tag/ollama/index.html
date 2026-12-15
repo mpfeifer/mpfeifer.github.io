@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="blogmore v2.44.2">
+<link rel="canonical" href="./tag/ollama/index.html">    <title>Tag: ollama - Syntax Check</title>
+    <link rel="stylesheet" href="/static/style.css?v=1797356465">
+    <link rel="stylesheet" href="/static/code.css?v=1797356465">
+    <link rel="alternate" type="application/rss+xml" title="Syntax Check - RSS Feed" href="./feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="Syntax Check - Atom Feed" href="./feeds/all.atom.xml">
+    <meta name="author" content="Matthias">
+<meta property="og:title" content="Tag: ollama - Syntax Check">
+<meta property="og:type" content="website">
+<meta property="og:url" content="./tag/ollama/index.html">
+<meta property="og:site_name" content="Syntax Check">
+<meta name="keywords" content="Emacs, Python, LLM, Machine Learning, Angular">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tag: ollama - Syntax Check">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [{
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "./"
+  },
+  {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Tag: ollama - Syntax Check",
+    "item": "./tag/ollama/index.html"
+  }]
+}
+</script>
+
+    <script src="/static/theme.js?v=1797356465"></script>
+    <script src="/static/codeblocks.js?v=1797356465" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll('.math-inline').forEach(el => {
+                let text = el.textContent.trim();
+                if (text.startsWith('$') && text.endsWith('$')) {
+                    text = text.substring(1, text.length - 1);
+                }
+                katex.render(text, el, { throwOnError: false, displayMode: false });
+            });
+            document.querySelectorAll('.math-block').forEach(el => {
+                let text = el.textContent.trim();
+                if (text.startsWith('$$') && text.endsWith('$$')) {
+                    text = text.substring(2, text.length - 2);
+                }
+                katex.render(text, el, { throwOnError: false, displayMode: true });
+            });
+        });
+    </script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+        // Helper to check if dark mode is active
+        function isDarkTheme() {
+            return document.documentElement.getAttribute('data-theme') === 'dark' ||
+                (!document.documentElement.getAttribute('data-theme') &&
+                 window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        }
+
+        // Save original diagram code before Mermaid replaces it
+        const elements = document.querySelectorAll('.mermaid');
+        elements.forEach(el => {
+            el.setAttribute('data-original-code', el.textContent);
+        });
+
+        // Initialize with active theme
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: isDarkTheme() ? 'dark' : 'default',
+            securityLevel: 'loose'
+        });
+
+        mermaid.run();
+
+        // Listen for real-time theme changes and dynamically re-render diagrams
+        const themeObserver = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'data-theme') {
+                    const currentDark = isDarkTheme();
+                    mermaid.initialize({
+                        startOnLoad: false,
+                        theme: currentDark ? 'dark' : 'default',
+                        securityLevel: 'loose'
+                    });
+
+                    const elList = document.querySelectorAll('.mermaid');
+                    let needsReRun = false;
+                    elList.forEach(el => {
+                        const original = el.getAttribute('data-original-code');
+                        if (original) {
+                            el.removeAttribute('data-processed');
+                            el.removeAttribute('id');
+                            el.textContent = original;
+                            needsReRun = true;
+                        }
+                    });
+
+                    if (needsReRun) {
+                        mermaid.run();
+                    }
+                }
+            });
+        });
+
+        themeObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+        });
+    </script>
+</head>
+<body>
+    <div class="site-container">
+        <aside class="sidebar">
+            <div class="sidebar-mobile-bar">
+                <span class="sidebar-mobile-spacer"></span>
+                <span class="sidebar-mobile-title"><a href="/">Syntax Check</a></span>
+                <button class="burger-menu" type="button" aria-label="Toggle navigation" aria-expanded="false"></button>
+            </div>
+            <div class="sidebar-content h-card">
+                <div class="sidebar-header">
+
+                    <div class="sidebar-title">
+                        <div class="site-title p-name"><a class="u-url" href="/">Syntax Check</a></div>
+                        <p class="sidebar-subtitle p-note">Miscellaneous Blog-O-Rama</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-pages">
+                    <ul class="sidebar-links">
+                        <li><a href="/about.html">About Syntax Check</a></li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header>
+                <nav>
+                    <ul>
+                        <li><a href="/categories.html">Categories</a></li>
+                        <li><a href="/tags.html">Tags</a></li>
+                        <li><a href="/series.html">Series</a></li>
+                        <li><a href="/archive.html">Archive</a></li>
+                        <li><a href="/calendar.html">Calendar</a></li>
+                        <li><a href="/graph.html">Graph</a></li>
+                        <li><a href="/feed.xml" title="Subscribe via RSS feed">RSS</a></li>
+                        <li><a href="/feeds/all.atom.xml" title="Subscribe via Atom feed">Atom</a></li>
+                        <li>
+                            <button class="theme-toggle" type="button" aria-label="Toggle theme">
+                                <span class="icon light-icon">☀️</span>
+                                <span class="icon dark-icon">🌙</span>
+                                <span class="theme-label">Theme</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+
+            <main>
+<div class="tag-page">
+    <h1>Posts tagged with "ollama"</h1>
+    
+
+    <article class="h-entry post-summary">
+    <h2 class="p-name"><a class="u-url" href="/2025/08/03/ollama.html">Taming the llama</a></h2>
+    <time class="dt-published" datetime="2025-08-03T00:00:00"><a href="/2025/" aria-label="Archive for 2025">2025</a>-<a href="/2025/08/" aria-label="Archive for August 2025">08</a>-<a href="/2025/08/03/" aria-label="Archive for August 3, 2025">03</a> 00:00:00</time>            <div class="post-author">By <span class="u-author h-card">Matthias</span></div>
+    <div class="category">
+        <a href="/category/using-language-models/index.html" class="p-category category-link" aria-label="Category: Using language models">Using language models</a>
+    </div>
+    <div class="post-content e-content">
+        <h2 id="llamas-do-spit">Llamas do spit</h2>
+<p>LLM’s have long escaped the scientific computing labs and university networks
+and found it’s way into everybodies everyday life. Everyone who is even slightly
+interested in using and/or understanding the technology behind those spartan looking web
+frontends that write your next 50th birthday invitation or business report, will
+soon get to know <a href="https://www.ollama.com" rel="noopener noreferrer" target="_blank">Ollama</a>. The company behind
+<a href="https://www.ollama.com" rel="noopener noreferrer" target="_blank">Ollama</a> is <a href="https://maps.app.goo.gl/shK5iyrYVY8aZyD98" rel="noopener noreferrer" target="_blank">Palo Alto</a>
+based <a href="https://www.linkedin.com/company/ollama/home/" rel="noopener noreferrer" target="_blank">Ollama Inc</a>. They are busy
+providing a software that allows access to open language models and run them
+locally on your own hardware since 2023.</p>
+<h3 id="collecting-large-language-models">Collecting large language models<a aria-label="Link to this heading" class="heading-anchor" href="#collecting-large-language-models">¶</a></h3>
+<p>One of the things Ollama is doing is the administration of a <a href="https://ollama.com/library" rel="noopener noreferrer" target="_blank">library of
+language models</a>. So a user of
+the ollama software should be able, to pick the right model for the available
+hardware and task. For example there are models that are trained for reasoning,
+coding or image generation. There are models using 3-4 GB, there are models that
+use literally houndreds of GB.</p>
+<h3 id="running-large-language-models">Running large language models<a aria-label="Link to this heading" class="heading-anchor" href="#running-large-language-models">¶</a></h3>
+<p>There is an <a href="https://ollama.com/download/linux" rel="noopener noreferrer" target="_blank">installer</a> available that
+installs the Ollama software. However dedicated packages from
+<a href="https://www.debian.org" rel="noopener noreferrer" target="_blank">Debian</a> do not exist. There is some <a href="https://github.com/lingfish/ollama-deb" rel="noopener noreferrer" target="_blank">inofficial debian
+package</a> though.
+The installer is quickly executed:</p>
+<div class="highlight" data-lang="sh"><pre><span></span><code>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://ollama.com/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</code></pre></div>
+
+<p>and once it is done ollama is installed in /usr/local and runs as a systemd
+service.</p>
+<div class="highlight" data-lang="sh"><pre><span></span><code>$<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>ollama.service
+●<span class="w"> </span>ollama.service<span class="w"> </span>-<span class="w"> </span>Ollama<span class="w"> </span>Service
+<span class="w">     </span>Loaded:<span class="w"> </span>loaded<span class="w"> </span><span class="o">(</span>/etc/systemd/system/ollama.service<span class="p">;</span><span class="w"> </span>enabled<span class="p">;</span><span class="w"> </span>preset:<span class="w"> </span>enabled<span class="o">)</span>
+<span class="w">     </span>Active:<span class="w"> </span>active<span class="w"> </span><span class="o">(</span>running<span class="o">)</span><span class="w"> </span>since<span class="w"> </span>Tue<span class="w"> </span><span class="m">2026</span>-10-20<span class="w"> </span><span class="m">16</span>:45:12<span class="w"> </span>CEST<span class="p">;</span><span class="w"> </span><span class="m">2</span><span class="w"> </span>days<span class="w"> </span>ago
+<span class="w"> </span>Invocation:<span class="w"> </span>fec763ad7a844d6395df78d751f4f163
+<span class="w">   </span>Main<span class="w"> </span>PID:<span class="w"> </span><span class="m">2485</span><span class="w"> </span><span class="o">(</span>ollama<span class="o">)</span>
+<span class="w">      </span>Tasks:<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="o">(</span>limit:<span class="w"> </span><span class="m">37417</span><span class="o">)</span>
+<span class="w">     </span>Memory:<span class="w"> </span><span class="m">3</span>.5G<span class="w"> </span><span class="o">(</span>peak:<span class="w"> </span><span class="m">24</span>.7G,<span class="w"> </span>swap:<span class="w"> </span><span class="m">2</span>.4M,<span class="w"> </span>swap<span class="w"> </span>peak:<span class="w"> </span><span class="m">2</span>.6M<span class="o">)</span>
+<span class="w">        </span>CPU:<span class="w"> </span>43min<span class="w"> </span><span class="m">42</span>.487s
+<span class="w">     </span>CGroup:<span class="w"> </span>/system.slice/ollama.service
+<span class="w">             </span>└─2485<span class="w"> </span>/usr/local/bin/ollama<span class="w"> </span>serve
+
+Okt<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">16</span>:38:52<span class="w"> </span>kamino<span class="w"> </span>ollama<span class="o">[</span><span class="m">2485</span><span class="o">]</span>:<span class="w"> </span>srv<span class="w">          </span>init:<span class="w"> </span>preserve_reasoning<span class="w"> </span>kwarg:<span class="w"> </span>not<span class="w"> </span>supported<span class="w"> </span>by<span class="w"> </span>template
+Okt<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">16</span>:38:52<span class="w"> </span>kamino<span class="w"> </span>ollama<span class="o">[</span><span class="m">2485</span><span class="o">]</span>:<span class="w"> </span>srv<span class="w">  </span>llama_server:<span class="w"> </span>model<span class="w"> </span>loaded
+Okt<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">16</span>:38:52<span class="w"> </span>kamino<span class="w"> </span>ollama<span class="o">[</span><span class="m">2485</span><span class="o">]</span>:<span class="w"> </span>srv<span class="w">  </span>llama_server:<span class="w"> </span>listening<span class="w"> </span>on<span class="w"> </span>http://127.0.0.1:44199
+Okt<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">16</span>:38:52<span class="w"> </span>kamino<span class="w"> </span>ollama<span class="o">[</span><span class="m">2485</span><span class="o">]</span>:<span class="w"> </span>srv<span class="w">  </span>update_slots:<span class="w"> </span>all<span class="w"> </span>slots<span class="w"> </span>are<span class="w"> </span>idle
+Okt<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">16</span>:38:52<span class="w"> </span>kamino<span class="w"> </span>ollama<span class="o">[</span><span class="m">2485</span><span class="o">]</span>:<span class="w"> </span><span class="nv">time</span><span class="o">=</span><span class="m">2026</span>-10-22T16:38:52.360+02:00<span class="w"> </span><span class="nv">level</span><span class="o">=</span>INFO<span class="w"> </span><span class="nv">source</span><span class="o">=</span>llama_server.go:1374<span class="w"> </span><span class="nv">msg</span><span class="o">=</span><span class="s2">"llama-server started in 27.&gt;</span>
+<span class="s2">Okt 22 16:38:52 kamino ollama[2485]: time=2026-10-22T16:38:52.360+02:00 level=INFO source=images.go:418 msg="</span>template<span class="w"> </span>selection<span class="s2">" model=registry&gt;</span>
+<span class="s2">Okt 22 16:38:52 kamino ollama[2485]: time=2026-10-22T16:38:52.360+02:00 level=INFO source=sched.go:747 msg="</span>loaded<span class="w"> </span>runners<span class="s2">" count=1</span>
+<span class="s2">Okt 22 16:38:52 kamino ollama[2485]: time=2026-10-22T16:38:52.360+02:00 level=INFO source=llama_server.go:1307 msg="</span>waiting<span class="w"> </span><span class="k">for</span><span class="w"> </span>llama-server<span class="w"> </span>to&gt;
+Okt<span class="w"> </span><span class="m">22</span><span class="w"> </span><span class="m">16</span>:38:52<span class="w"> </span>kamino<span class="w"> </span>ollama<span class="o">[</span><span class="m">2485</span><span class="o">]</span>:<span class="w"> </span><span class="nv">time</span><span class="o">=</span><span class="m">2026</span>-10-22T16:38:52.360+02:00<span class="w"> </span><span class="nv">level</span><span class="o">=</span>INFO<span class="w"> </span><span class="nv">source</span><span class="o">=</span>llama_server.go:1374<span class="w"> </span><span class="nv">msg</span><span class="o">=</span><span class="s2">"llama-server started in 27.&gt;</span>
+<span class="s2">Okt 22 16:38:52 kamino ollama[2485]: [GIN] 2026/10/22 - 16:38:52 | 200 | 27.702303537s |       127.0.0.1 | POST     "</span>/api/generate<span class="s2">"</span>
+<span class="s2">~</span>
+</code></pre></div>
+
+<h2 id="ai-data-center">AI Data Center</h2>
+<p>Running language models is a performance heavy operation. And - I am just
+guessing - my local hardware won’t be running nemotron-3.5-super 80gb, or other
+similarily * heavy * models. A significant amount of memory and compute
+power is needed to run these models. The idea to run them in some remote data
+centers and sell access to these models was quickly picked up and major
+companies invest billions of dollars in dedicated "ai data centers".</p>
+<pre class="mermaid">xychart-beta
+    title &quot;AI Data Center / CapEx Spending (2025–2030) in $ Billions&quot;
+    x-axis [2025, 2026, 2027, 2028, 2029, 2030]
+    y-axis &quot;$ Billions&quot; 0 --&gt; 300
+    line &quot;Amazon&quot; [131.8, 200.0, 222.5, 240.0, 250.0, 262.5]
+    line &quot;Google&quot; [75.0, 180.0, 187.5, 197.5, 207.5, 220.0]
+    line &quot;Microsoft&quot; [80.0, 127.5, 142.5, 152.5, 162.5, 170.0]
+    line &quot;Meta&quot; [72.0, 137.5, 147.5, 152.5, 157.5, 165.0]
+    line &quot;xAI&quot; [13.8, 28.5, 33.0, 37.0, 41.5, 47.0]</pre>
+<h2 id="mindmap-artificial-intelligence">Mindmap Artificial Intelligence</h2>
+<pre class="mermaid">mindmap
+  root((Artificial Intelligence))
+    Machine Learning
+      Supervised Learning
+        Linear Regression
+        Logistic Regression
+        Support Vector Machines
+        Decision Trees
+        Random Forest
+        k-Nearest Neighbors
+      Unsupervised Learning
+        K-Means Clustering
+        Principal Component Analysis
+        Hierarchical Clustering
+        Apriori Algorithm
+      Reinforcement Learning
+        Q-Learning
+        SARSA
+        Deep Q-Network
+      Deep Learning
+        CNN
+          ResNet
+          VGG
+        RNN
+          LSTM
+          GRU
+        Transformers
+          BERT
+          GPT
+        Generative Models
+          GANs
+          Diffusion Models
+    Natural Language Processing
+      Tokenization
+      Sentiment Analysis
+      Named Entity Recognition
+    Computer Vision
+      Image Classification
+      Object Detection
+        YOLO
+        R-CNN
+      Image Segmentation
+    Robotics
+      Path Planning
+      SLAM</pre>
+<p>This is my first post. Please be invited to have some diy cake. <a href="https://www.chefkoch.de/rezepte/820481186558221/Zitronenkuchen.html" rel="noopener noreferrer" target="_blank">Recipe</a></p>
+<p><img alt="Blechkuchen" src="https://www.kuechentraumundpurzelbaum.de/wp-content/uploads/2025/08/Blechkuchen-mit-Quarkgitter-12-683x1024.jpg.webp" /></p>
+<p>Useful documents for writing with blogmore:</p>
+<ul>
+<li><a href="https://www.markdownguide.org/cheat-sheet/" rel="noopener noreferrer" target="_blank">Markdown Cheatsheet</a></li>
+<li><a href="https://blogmore.davep.dev/writing_a_post" rel="noopener noreferrer" target="_blank">Writing a post</a></li>
+<li><a href="https://blogmore.davep.dev/writing_a_page/" rel="noopener noreferrer" target="_blank">Writing a page</a></li>
+<li><a href="https://blogmore.davep.dev/writing_a_post/#series" rel="noopener noreferrer" target="_blank">Writing a series</a></li>
+</ul>
+<p>I am planning to maintain this blog with
+<a href="https://github.com/davep/blogmore" rel="noopener noreferrer" target="_blank">Blogmore</a> static site generation
+engine, which looks very well documented. To get used to it I
+just copy and past some examples from the blogmore <a href="https://blogmore.davep.dev/writing_a_post/" rel="noopener noreferrer" target="_blank">Writing a
+Post</a> article.</p>
+<ul>
+<li><strong>some bold text</strong></li>
+<li>
+<ul>
+<li>some italic text*</li>
+</ul>
+</li>
+<li><code>inline code</code></li>
+<li><del>strikethrough</del></li>
+</ul>
+<blockquote>
+<p>block
+quote
+text!</p>
+</blockquote>
+<h2 id="code-exmaple">Code Exmaple</h2>
+<div class="highlight" data-lang="python"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!"</span>
+</code></pre></div>
+
+<h2 id="mermaid-diagram">Mermaid Diagram</h2>
+<p>Blogmore supports <a href="https://mermaid.js.org/" rel="noopener noreferrer" target="_blank">Mermaid Diagrams</a>.
+<pre class="mermaid">graph TD
+    A[Start] --&gt; B[Process]
+    B --&gt; C{Decision}
+    C --&gt;|Yes| D[Success]
+    C --&gt;|No| E[Fail]</pre></p>
+<h2 id="latex-math-rendering">LaTex Math Rendering</h2>
+<div class="math-block">$$
+f(x) = \int_{-\infty}^{\infty} \hat{f}(\xi) e^{2 \pi i x \xi} d\xi
+$$</div>
+<h2 id="a-table">A Table</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code blocks</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Footnotes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Admonitions</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-footnote">A Footnote</h2>
+<p>This is a statement that needs a citation.<sup id="fnref:4-1"><a class="footnote-ref" href="#fn:4-1">1</a></sup></p>
+<h2 id="admonitions">Admonitions</h2>
+<div class="admonition admonition-note">
+<div class="admonition-title">ℹ️ Note</div>
+<div class="admonition-content">
+<p>Useful information that readers should know.</p>
+</div>
+</div>
+<div class="admonition admonition-tip">
+<div class="admonition-title">💡 Tip</div>
+<div class="admonition-content">
+<p>A helpful suggestion for doing things better.</p>
+</div>
+</div>
+<div class="admonition admonition-important">
+<div class="admonition-title">❗ Important</div>
+<div class="admonition-content">
+<p>Key information that readers must not miss.</p>
+</div>
+</div>
+<div class="admonition admonition-warning">
+<div class="admonition-title">⚠️ Warning</div>
+<div class="admonition-content">
+<p>Urgent information that needs immediate attention.</p>
+</div>
+</div>
+<div class="admonition admonition-caution">
+<div class="admonition-title">🚨 Caution</div>
+<div class="admonition-content">
+<p>Advice about risks or negative outcomes.</p>
+</div>
+</div>
+<div class="admonition admonition-warning">
+<div class="admonition-title">⚠️ Warning</div>
+<div class="admonition-content">
+<p>Changing the blogmore configuration file while the blogmore server
+is running somehow starts repeating a change detection</p>
+<p><em>Detected change in config file blogmore.yaml, reloading and
+regenerating site...</em></p>
+<p>so, note to self: better don’t edit the configuration file with
+blogmore server running.</p>
+</div>
+</div>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:4-1">
+<p>The source of the citation.&#160;<a class="footnote-backref" href="#fnref:4-1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+    </div>
+    <div class="tags">
+        <a href="/tag/llm/index.html" class="p-category tag" aria-label="Tag: llm">llm</a>
+        <a href="/tag/ollama/index.html" class="p-category tag" aria-label="Tag: ollama">ollama</a>
+    </div>
+</article>
+
+
+    
+</div>
+            </main>
+
+            <footer>
+                <p>Generated with <a href="https://blogmore.davep.dev/" target="_blank" rel="noopener noreferrer">BlogMore</a> v2.44.2</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

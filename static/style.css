@@ -56,7 +56,8 @@
     --streak-cell-l2: #5499d5;
     --streak-cell-l3: #2270bd;
     --streak-cell-l4: #0066cc;
-
+    --head-bg: #f9e1a8;
+    
     /* ---- Dark mode palette (shared by both dark mode selectors below) ---- */
     --dark-bg-color: #1a1a1a;
     --dark-text-color: #e0e0e0;
@@ -604,6 +605,9 @@ header h1 {
     margin: 0;
     font-size: 1.8em;
     line-height: 1;
+    background-color: var(--head-bg);
+    padding: 0.2em;
+    border: 1px solid black;
 }
 
 header h1 a {
